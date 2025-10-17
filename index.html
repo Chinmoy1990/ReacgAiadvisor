@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>REACH AIdvisor — by Vantage REACH</title>
+
+  <!-- Lato font (Brand type) -->
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================================
+       VANTAGE CIRCLE BRAND TOKENS
+       ================================ */
+    :root{
+      --space-cadet: #29294C;   /* Primary (brand) */
+      --pumpkin:     #FF6D05;   /* Accent */
+      --ghost-white: #EEEFF6;   /* Background */
+      --lavender:    #CDCDE4;   /* Padding / group boxes */
+      --white:       #FFFFFF;
+
+      --radius-lg: 24px;  /* Rounded elements */
+      --radius-sm: 12px;
+
+      --font: "Lato", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+
+      /* Type scale (desktop) */
+      --h1: 4rem;       /* 64px hero heading */
+      --h1-alt: 3.25rem;/* 52px hero (mobile large) */
+      --h2: 2.875rem;   /* 46px body headings */
+      --sub: 1.5rem;    /* 24px hero subheading */
+      --body: 1.125rem; /* 18px body */
+      --small: 1rem;    /* 16px secondary */
+    }
+
+    /* Global reset / base */
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body{
+      font-family: var(--font);
+      font-size: var(--body);
+      line-height: 1.55;
+      color: var(--space-cadet);
+      background: var(--ghost-white);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    .container{
+      width: min(1120px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Accessibility: skip link */
+    .skip-link{
+      position: absolute; left: -9999px; top: auto;
+    }
+    .skip-link:focus{
+      left: 16px; top: 16px; z-index: 1000;
+      background: var(--white); color: var(--space-cadet);
+      padding: 10px 14px; border-radius: 8px; outline: 2px solid var(--pumpkin);
+    }
+
+    /* Header */
+    header{
+      background: var(--white);
+      position: sticky; top: 0; z-index: 10;
+      border-bottom: 1px solid rgba(41,41,76,0.08);
+    }
+    .nav{
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0;
+    }
+    .brand{
+      display: flex; gap: 10px; align-items: center;
+    }
+    .brand__mark{
+      width: 36px; height: 36px; border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, #6A6AAF, #3F3F74 60%, #31315A 100%);
+    }
+    .brand__word{
+      font-weight: 700; letter-spacing: 0.5px;
+    }
+    .brand__word .light{ font-weight: 400; opacity: 0.9; }
+
+    .nav__cta{
+      display: flex; gap: 12px; align-items: center;
+    }
+
+    /* CTAs */
+    .btn{
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 54px; padding: 0 22px; border-radius: 999px;
+      font-size: 18px; line-height: 1; white-space: nowrap;
+      transition: transform .05s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+      cursor: pointer;
+    }
+    .btn:focus-visible{ outline: 3px solid rgba(255,109,5,0.45); outline-offset: 2px; }
+
+    .btn--primary{
+      background: var(--pumpkin); color: var(--white); border: 2px solid var(--pumpkin);
+      box-shadow: 0 6px 18px rgba(255,109,5,0.22);
+    }
+    .btn--primary:hover{ transform: translateY(-1px); }
+    .btn--ghost{
+      background: transparent; color: var(--pumpkin);
+      border: 2px solid var(--pumpkin);
+    }
+    .btn--ghost:hover{ background: rgba(255,109,5,0.06); }
+
+    /* Hero */
+    .hero{
+      background:
+        radial-gradient(1200px 600px at 90% 20%, rgba(255,109,5,0.08), transparent 70%),
+        var(--ghost-white);
+      padding: 64px 0 40px;
+    }
+    .hero__grid{
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center;
+    }
+    .hero h1{
+      font-size: var(--h1);
+      margin: 0 0 12px 0; letter-spacing: -0.5px;
+    }
+    .hero p.sub{
+      font-size: var(--sub); margin: 0 0 24px 0; opacity: .9;
+    }
+    .hero__ctas{ display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero__meta{ font-size: var(--small); opacity: .8; margin-top: 10px; }
+
+    /* Persona visual (right) */
+    .hero__visual{
+      position: relative; isolation: isolate;
+      aspect-ratio: 4/3; border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, #31315A 0%, #3C3C69 100%);
+      overflow: hidden;
+    }
+    .hero__visual::after{
+      content: ""; position: absolute; right: -20%; bottom: -30%;
+      width: 75%; height: 75%; border-radius: 50%;
+      background: var(--pumpkin); opacity: .35; filter: blur(16px);
+      z-index: 0;
+    }
+    .hero__card{
+      position: absolute; right: 18px; bottom: 18px; z-index: 1;
+      background: var(--white); color: var(--space-cadet);
+      padding: 14px 16px; border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+      font-size: var(--small);
+    }
+
+    /* Sections */
+    section{ padding: 72px 0; background: var(--ghost-white); }
+    section.alt{ background: var(--white); }
+    .section__heading{
+      font-size: var(--h2); margin: 0 0 12px 0; letter-spacing: -0.25px;
+    }
+    .section__lead{ font-size: var(--body); opacity: .9; margin: 0 0 28px 0; }
+
+    /* How it works (steps) */
+    .steps{
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+    }
+    .step{
+      background: var(--white); border: 1px solid rgba(41,41,76,0.08);
+      border-radius: 18px; padding: 18px;
+    }
+    .step__badge{
+      width: 40px; height: 40px; border-radius: 50%;
+      display: grid; place-items: center; color: var(--white);
+      background: var(--space-cadet); font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .step h4{ margin: 6px 0 6px 0; font-size: 1.05rem; }
+    .step p{ margin: 0; font-size: var(--small); opacity: .9; }
+
+    /* Why it matters (3 cols) */
+    .cards{
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+      margin-top: 18px;
+    }
+    .card{
+      background: var(--lavender); border: 1px solid rgba(41,41,76,0.08);
+      border-radius: 18px; padding: 18px;
+    }
+    .card h5{ margin: 0 0 6px 0; font-size: 1.05rem; }
+    .card p{ margin: 0; font-size: var(--small); opacity: .92; }
+
+    /* What you’ll get (checklist) */
+    .pill{
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 14px; background: var(--white);
+      border: 1px solid rgba(41,41,76,0.08);
+      border-radius: 999px; font-size: var(--small);
+    }
+    .pill + .pill{ margin-left: 10px; }
+
+    /* CTA banner */
+    .cta-banner{
+      background: var(--space-cadet); color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 34px 18px; text-align: center;
+      display: grid; gap: 14px; justify-items: center;
+    }
+
+    /* Footer */
+    footer{
+      background: var(--space-cadet);
+      color: var(--white);
+      padding: 34px 0 40px;
+    }
+    .footer__grid{
+      display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center;
+    }
+    .footer__meta{ opacity: .85; font-size: var(--small); }
+    .footer__links a{
+      opacity: .85; font-size: var(--small); margin-left: 16px;
+    }
+    .footer__links a:hover{ opacity: 1; text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 1024px){
+      .steps{ grid-template-columns: repeat(3, 1fr); }
+      .hero__grid{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px){
+      .steps{ grid-template-columns: repeat(2, 1fr); }
+      .cards{ grid-template-columns: 1fr; }
+      .hero h1{ font-size: var(--h1-alt); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header role="banner" aria-label="Top navigation">
+    <div class="container nav">
+      <div class="brand" aria-label="Vantage Circle">
+        <div class="brand__mark" aria-hidden="true"></div>
+        <div class="brand__word">VANTAGE <span class="light">CIRCLE</span></div>
+      </div>
+      <nav class="nav__cta" aria-label="Primary">
+        <a class="btn btn--ghost" href="#how-it-works">How it works</a>
+        <a class="btn btn--primary" href="#start">Start My Diagnostic</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <h1>Meet REACH AIdvisor — Your AI Partner to Strengthen Recognition &amp; Rewards Programs</h1>
+        <p class="sub">A conversational, peer-level advisor from <strong>Vantage REACH</strong>, using the <strong>AIRe Framework</strong> to assess and improve Appreciation, Incentivization, Reinforcement, and eMotional connect.</p>
+        <div class="hero__ctas">
+          <a id="start" class="btn btn--primary" href="#entry">Start My Diagnostic</a>
+          <a class="btn btn--ghost" href="#sample">See Sample Report</a>
+        </div>
+        <div class="hero__meta">Takes ~10 minutes • Instant AIRe Score &amp; tailored recommendations</div>
+      </div>
+
+      <!-- Persona/visual card (brand-consistent, rounded with accent sphere) -->
+      <div class="hero__visual" role="img" aria-label="Professional using mobile to start the diagnostic">
+        <div class="hero__card">
+          “What would you like my help with today?”<br />
+          <span style="opacity:.7;">REACH AIdvisor listens, acknowledges, and clarifies.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main">
+    <!-- What is -->
+    <section class="alt" aria-labelledby="what">
+      <div class="container">
+        <h2 id="what" class="section__heading">Built to reflect, not just report</h2>
+        <p class="section__lead">
+          REACH AIdvisor is a consultative AI that helps HR and business leaders evaluate how recognition truly feels in your organization.
+          Through guided questions and empathetic reflection, it highlights what’s working — and what needs more heart.
+        </p>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" aria-labelledby="how">
+      <div class="container">
+        <h2 id="how" class="section__heading">How it works</h2>
+        <p class="section__lead">A simple 5-step journey to clarity and action.</p>
+
+        <div class="steps" role="list">
+          <article class="step" role="listitem">
+            <div class="step__badge" aria-hidden="true">1</div>
+            <h4>Share your context</h4>
+            <p>“What would you like my help with today?” – AIdvisor listens and clarifies your goal.</p>
+          </article>
+          <article class="step" role="listitem">
+            <div class="step__badge" aria-hidden="true">2</div>
+            <h4>Answer guided questions</h4>
+            <p>Structured diagnostic intake using official REACH frameworks.</p>
+          </article>
+          <article class="step" role="listitem">
+            <div class="step__badge" aria-hidden="true">3</div>
+            <h4>See your AIRe Score</h4>
+            <p>Understand strengths and focus areas across AIRe dimensions.</p>
+          </article>
+          <article class="step" role="listitem">
+            <div class="step__badge" aria-hidden="true">4</div>
+            <h4>Get tailored advice</h4>
+            <p>Practical, prioritized recommendations tied to your stated need.</p>
+          </article>
+          <article class="step" role="listitem">
+            <div class="step__badge" aria-hidden="true">5</div>
+            <h4>Explore next steps</h4>
+            <p>See how Vantage Circle can enable improvements or connect with advisors.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why it matters -->
+    <section class="alt" aria-labelledby="why">
+      <div class="container">
+        <h2 id="why" class="section__heading">Why it matters</h2>
+        <p class="section__lead">
+          Strong recognition cultures fuel engagement, retention, and performance. REACH AIdvisor aligns appreciation with business impact — practically and insightfully.
+        </p>
+
+        <div class="cards">
+          <div class="card">
+            <h5>Diagnose R&amp;R maturity</h5>
+            <p>Get a clear baseline of where your recognition stands today.</p>
+          </div>
+          <div class="card">
+            <h5>Identify impact drivers</h5>
+            <p>Pinpoint what most influences authenticity, visibility, and outcomes.</p>
+          </div>
+          <div class="card">
+            <h5>Enable culture of appreciation</h5>
+            <p>Translate insight into action with platform-backed changes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What you get -->
+    <section aria-labelledby="get">
+      <div class="container">
+        <h2 id="get" class="section__heading">What you’ll get</h2>
+        <p class="section__lead">Actionable outcomes, not theory.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <span class="pill" role="img" aria-label="AIRe Score report">✅ AIRe Score report</span>
+          <span class="pill" role="img" aria-label="Top 3 priority recommendations">✅ Top 3 priority recommendations</span>
+          <span class="pill" role="img" aria-label="Platform feature examples">✅ Platform feature examples</span>
+          <span class="pill" role="img" aria-label="Option to connect with experts">✅ Option to connect with experts</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section aria-labelledby="cta">
+      <div class="container">
+        <div class="cta-banner">
+          <h3 id="cta" style="margin:0; font-size:1.75rem;">Ready to see how recognized your people really feel?</h3>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+            <a class="btn btn--primary" href="#entry" aria-label="Start My Diagnostic now">Start My Diagnostic</a>
+            <a class="btn btn--ghost" href="#advisory" aria-label="Talk to the advisory team">Talk to Advisory</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer role="contentinfo">
+    <div class="container footer__grid">
+      <div class="footer__meta">
+        Powered by <strong>Vantage REACH</strong> • In partnership with <strong>Vantage Circle</strong><br/>
+        © 2025 Vantage Circle
+      </div>
+      <div class="footer__links">
+        <a href="#privacy">Privacy &amp; Data Use</a>
+        <a href="#contact">Contact Advisory Team</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Optional: smooth anchor scroll (no dependency) -->
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addedEventListener?.('click', e=>{
+        const id = a.getAttribute('href');
+        const el = id && document.querySelector(id);
+        if(el){
+          e.preventDefault();
+          el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+      // Fallback for browsers without addEventListener patch above
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        const el = id && document.querySelector(id);
+        if(el){
+          e.preventDefault();
+          el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
